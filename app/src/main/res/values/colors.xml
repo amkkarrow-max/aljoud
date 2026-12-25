@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="blue_700">#1565C0</color>
+    <color name="blue_500">#2196F3</color>
+    <color name="surface">#F7F9FC</color>
+    <color name="ink">#172033</color>
+</resources>

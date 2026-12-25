@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7F9FC"
+    android:layoutDirection="rtl"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="بلاط الجود"
+            android:textAlignment="center"
+            android:textColor="#1565C0"
+            android:textSize="25sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:text="حاسبة البلاط الاحترافية"
+            android:textAlignment="center"
+            android:textColor="#172033"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:text="المهندسة آلاء"
+            android:textAlignment="center"
+            android:textColor="#607D8B"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/card_background"
+            android:elevation="3dp"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="بيانات المساحة"
+                android:textColor="#1565C0"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/apartmentArea"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="مساحة الشقة الإجمالية (م²)"
+                android:inputType="numberDecimal"
+                android:textDirection="rtl" />
+
+            <EditText
+                android:id="@+id/bathroomArea"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="مساحة الحمامات (م²)"
+                android:inputType="numberDecimal"
+                android:textDirection="rtl" />
+
+            <TextView
+                android:id="@+id/areaWarning"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#C62828"
+                android:visibility="gone" />
+
+            <EditText
+                android:id="@+id/nicheCount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="عدد نيش الحمامات"
+                android:inputType="number"
+                android:text="0"
+                android:textDirection="rtl" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="مقاس البلاط"
+                android:textColor="#172033"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/tileSizeSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:spinnerMode="dropdown" />
+
+            <EditText
+                android:id="@+id/wastePercent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="نسبة الهدر الأساسية (%)"
+                android:inputType="numberDecimal"
+                android:textDirection="rtl" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/tilesPerBox"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="عدد البلاطات في العلبة"
+                    android:inputType="number"
+                    android:textDirection="rtl" />
+
+                <EditText
+                    android:id="@+id/pricePerSquareMeter"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="السعر للمتر المربع"
+                    android:inputType="numberDecimal"
+                    android:textDirection="rtl" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <Button
+                android:id="@+id/resetButton"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:text="تصفير" />
+
+            <Button
+                android:id="@+id/printButton"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:text="طباعة النتيجة" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_background"
+            android:elevation="3dp"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="نتائج الحساب"
+                android:textColor="#1565C0"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView android:id="@+id/apartmentTiles" style="@style/ResultRow" />
+            <TextView android:id="@+id/bathroomTiles" style="@style/ResultRow" />
+            <TextView android:id="@+id/nicheTiles" style="@style/ResultRow" />
+            <TextView android:id="@+id/totalTiles" style="@style/ResultRow" />
+            <TextView android:id="@+id/baseWaste" style="@style/ResultRow" />
+            <TextView android:id="@+id/nicheWaste" style="@style/ResultRow" />
+            <TextView android:id="@+id/totalBathroomWaste" style="@style/ResultRow" />
+            <TextView android:id="@+id/totalBoxes" style="@style/ResultRow" />
+            <TextView android:id="@+id/totalCost" style="@style/ResultRow" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
